@@ -13,10 +13,10 @@ import ServiceDetailPage from '@/areas/public/services/ServiceDetailPage/Service
 import ContactPage from '@/areas/public/contact/ContactPage';
 import SearchPage from '@/areas/public/search/SearchPage';
 import LoginPage from '@/areas/public/login/LoginPage';
+import RegisterPage from '@/areas/public/login/RegisterPage';
 import ForgotPasswordPage from '@/areas/public/login/ForgotPasswordPage';
 import ResetPasswordPage from '@/areas/public/login/ResetPasswordPage';
 import NotFoundPage from '@/areas/public/errors/NotFoundPage';
-import FeatureUnavailablePage from '@/areas/public/errors/FeatureUnavailablePage';
 
 import CrashTest from '@/shared/errors/CrashTest';
 
@@ -41,7 +41,7 @@ import ClientNewsPage from '@/areas/private/client-area/news/ClientNewsPage';
  *  CONTA (AccountLayout)
  *    /login                    → pública
  *    /busca                    → pesquisa pública de produtos e serviços
- *    /cadastro                 → 501 (link ainda sem função)
+ *    /cadastro                 → cadastro público de cliente
  *    /recuperar-senha           → solicitar link por e-mail
  *    /redefinir-senha           → escolher nova senha com token
  *    /conta  /conta/novidades  /conta/dados → privadas: 401 sem login
@@ -70,9 +70,9 @@ export default function App() {
       <Route element={<AccountLayout />}>
         <Route path="login" element={<LoginPage />} />
 
-        {/* Recursos ainda não construídos: 501 em vez de página em branco */}
+        {/* Recursos de conta */}
         <Route path="busca" element={<SearchPage />} />
-        <Route path="cadastro" element={<FeatureUnavailablePage feature="Cadastro de conta" />} />
+        <Route path="cadastro" element={<RegisterPage />} />
         <Route path="recuperar-senha" element={<ForgotPasswordPage />} />
         <Route path="redefinir-senha" element={<ResetPasswordPage />} />
 

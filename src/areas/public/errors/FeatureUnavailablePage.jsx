@@ -3,7 +3,7 @@ import { getWhatsAppLink } from '@/shared/utils/whatsapp';
 
 /**
  * 501 — Not Implemented. Usada por todo link/botão cuja função ainda não existe
- * (busca, carrinho, cadastro, recuperar senha, painel admin), em vez de deixar
+ * (recursos ainda não construídos), em vez de deixar
  * a página em branco.
  * @param {string} feature - Nome do recurso, mostrado na mensagem.
  */

@@ -23,6 +23,16 @@ export async function login({ email, password }) {
 }
 
 /**
+ * Cria uma conta de cliente: POST /usuarios.
+ * O cadastro não inicia uma sessão; a pessoa entra depois pela tela de login.
+ * @param {{name: string, email: string, password: string}} data
+ */
+export async function register({ name, email, password }) {
+  if (!API_URL) throw new HttpError(503, 'O cadastro está indisponível no momento. Tente novamente mais tarde.');
+  return postJson('/usuarios', { nome: name.trim(), email: email.trim(), senha: password });
+}
+
+/**
  * Pergunta à API quem está logado (GET /auth/me), usando o cookie de sessão.
  * @returns {Promise<object|null|undefined>}
  *   - usuário .... a sessão vale

@@ -1,0 +1,6 @@
+.register-page { display: grid; justify-items: center; padding-top: clamp(24px, 5vw, 56px); padding-bottom: clamp(32px, 5vw, 56px); }
+.register-card { width: min(100%, 520px); text-align: left; }
+.register-card h1 { color: var(--color-red); font-size: clamp(28px, 2.6vw, 34px); text-align: center; text-transform: uppercase; line-height: 1.1; }
+.register-card__sub { margin: 0 0 8px; text-align: center; }
+.register-card--success { align-self: center; text-align: center; }
+.register-card--success p { line-height: 1.6; }
