@@ -4,6 +4,10 @@
     {
       "source": "/api/:path*",
       "destination": "https://mec-jorge-back-end.onrender.com/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
