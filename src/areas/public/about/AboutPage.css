@@ -1,0 +1,4 @@
+/* Fundo cinza claro vai até o rodapé (classe .fill), como no PDF */
+.about-body { background: var(--color-light); color: var(--color-white); padding: 15px 0 34px; }
+.about-body__grid { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+@media (max-width: 900px) { .about-body__grid { grid-template-columns: minmax(0, 1fr); } .about-body { padding-top: 20px; } }

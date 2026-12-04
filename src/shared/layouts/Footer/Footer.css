@@ -1,0 +1,11 @@
+.footer {
+  background: var(--color-black); color: var(--color-text-muted); font-size: 13px;
+  padding: 16px max(var(--gutter), 20px); min-height: 50px; display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap;
+}
+.footer__links { display: flex; gap: 10px; }
+.footer__links a:hover { color: var(--color-white); }
+.footer--copyright { justify-content: flex-end; border-top: 1px solid var(--color-border); }
+@media (max-width: 640px) {
+  .footer { flex-direction: column; text-align: center; padding-block: 20px; }
+  .footer--copyright { justify-content: center; }
+}

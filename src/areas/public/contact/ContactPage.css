@@ -1,0 +1,4 @@
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 460px); gap: clamp(28px, 4vw, 56px); align-items: start; padding-top: clamp(8px, 1vw, 12px); padding-bottom: clamp(20px, 1.7vw, 24px); }
+.contact__left, .contact__right { min-width: 0; }
+.contact__right { display: flex; flex-direction: column; gap: 14px; }
+@media (max-width: 900px) { .contact { grid-template-columns: minmax(0, 1fr); } }

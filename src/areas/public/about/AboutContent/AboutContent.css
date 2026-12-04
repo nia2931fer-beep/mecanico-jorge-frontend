@@ -1,0 +1,5 @@
+.about-content { padding-top: clamp(0px, 1.6vw, 22px); }
+.about-content h2 { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; }
+.about-content p { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.35; color: var(--color-text-muted); max-width: 38ch;; margin: clamp(14px, 1.8vw, 26px) 0 clamp(18px, 1.9vw, 28px); }
+.about-content__values { display: flex; flex-direction: column; gap: 23px; margin-bottom: 18px; }
+.about-content .btn { height: 58px; padding: 0 28px; }

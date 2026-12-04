@@ -1,0 +1,15 @@
+{
+  "users": [
+    { "id": 1, "name": "Cliente Demo", "email": "cliente@mecanicojorge.com", "password": "demo123", "role": "client" },
+    { "id": 2, "name": "Admin Demo", "email": "admin@mecanicojorge.com", "password": "admin123", "role": "admin" }
+  ],
+  "products": [
+    { "id": 1, "name": "Filtro de óleo", "brand": "Wega", "category": "Filtros", "description": "Filtro de óleo para motores.", "image": "/products/filtro-oleo.jpg" },
+    { "id": 2, "name": "Filtro de ar", "brand": "Tecfil", "category": "Filtros", "description": "Filtro de ar do motor.", "image": "/products/filtro-ar.jpg" },
+    { "id": 3, "name": "Pastilha de freio", "brand": "A definir", "category": "Freios", "description": "Jogo de pastilhas de freio.", "image": "/products/pastilha-freio.jpg" },
+    { "id": 4, "name": "Óleo", "brand": "Gulf", "category": "Lubrificantes", "description": "Óleo lubrificante sintético.", "image": "/products/oleo.jpg" },
+    { "id": 5, "name": "Amortecedor", "brand": "A definir", "category": "Suspensão", "description": "Amortecedor para suspensão.", "image": "/products/amortecedor.jpg" },
+    { "id": 6, "name": "Bateria", "brand": "Moura", "category": "Elétrica", "description": "Bateria automotiva.", "image": "/products/bateria.jpg" }
+  ],
+  "messages": []
+}

@@ -1,0 +1,12 @@
+.info-item { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; }
+.info-item__icon, .info-item__image { flex: none; width: 44px; height: 44px; border-radius: 9px; }
+.info-item__icon { display: grid; place-items: center; background: var(--color-red); color: var(--color-white); }
+.info-item__text { display: flex; flex-direction: column; gap: 2px; font-size: 15px; flex: 1 1 140px; min-width: 0; margin-right: 10px; overflow-wrap: anywhere; }
+.info-item__text a:hover { color: var(--color-red); text-decoration: underline; }
+@media (max-width: 360px) { .info-item__text { font-size: 14px; } }
+
+@media (max-width: 640px) {
+  .contact-channels .info-item { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px 12px; }
+  .contact-channels .info-item__text { margin-right: 0; }
+  .contact-channels .info-item > .btn { grid-column: 2; justify-self: start; }
+}

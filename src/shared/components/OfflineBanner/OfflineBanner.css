@@ -1,0 +1,1 @@
+.offline-banner { position: sticky; top: 0; z-index: 50; background: var(--color-red); color: var(--color-white); text-align: center; font-size: 14px; font-weight: 700; padding: 10px var(--gutter); }

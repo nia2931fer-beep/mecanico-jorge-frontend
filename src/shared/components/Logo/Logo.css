@@ -1,0 +1,2 @@
+.logo { display: inline-flex; flex: none; }
+.logo img { height: clamp(52px, 5.2vw, 72px); width: auto; }

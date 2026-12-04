@@ -1,0 +1,17 @@
+.contact-form { border: 1px solid var(--color-text-muted); border-radius: 12px; padding: clamp(20px, 1.9vw, 26px) clamp(20px, 2vw, 28px); display: flex; flex-direction: column; gap: 18px; }
+.contact-form h2 { font-size: 22px; }
+.contact-form__field { display: flex; flex-direction: column; gap: 6px; }
+.contact-form input, .contact-form textarea {
+  width: 100%; background: transparent; color: var(--color-white); font-size: 15px;
+  border: 1px solid var(--color-text-muted); border-radius: 12px; padding: 0 18px; height: 54px;
+}
+.contact-form textarea { height: auto; min-height: 92px; padding-block: 14px; resize: vertical; }
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--color-white); opacity: .9; }
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--color-white); outline: none; }
+.contact-form [aria-invalid="true"] { border-color: var(--color-red); }
+.contact-form small { color: var(--color-red); font-size: 12px; }
+.contact-form__submit { height: 54px; font-size: 18px; text-transform: none; font-weight: 400; border-radius: 12px; }
+.contact-form__feedback { font-size: 14px; color: var(--color-whatsapp); }
+.contact-form__feedback:not(.contact-form__feedback--error) { display: grid; gap: 12px; }
+.contact-form__feedback p { margin: 0; }
+.contact-form__feedback--error { color: var(--color-red); }

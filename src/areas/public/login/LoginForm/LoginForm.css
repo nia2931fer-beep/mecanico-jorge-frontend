@@ -1,0 +1,20 @@
+.login-card { border: 1px solid var(--color-white); border-radius: clamp(32px, 4vw, 56px); padding: clamp(20px, 2vw, 24px) clamp(20px, 2.6vw, 32px) clamp(24px, 2.4vw, 30px); display: flex; flex-direction: column; gap: 20px; text-align: center; }
+.login-card h2 { color: var(--color-red); font-size: clamp(28px, 2.6vw, 34px); text-transform: uppercase; line-height: 1.1; }
+.login-card__sub { font-size: 16px; margin-bottom: 14px; }
+.login-card__notice { font-size: 14px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 10px; padding: 10px 14px; }
+.login-card__field { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.login-card input { width: 100%; height: 64px; background: transparent; color: var(--color-white); font-size: 15px; border: 1px solid var(--color-border); border-radius: 14px; padding: 0 18px; }
+.login-card input::placeholder { color: var(--color-text-muted); }
+.login-card input:focus { border-color: var(--color-white); outline: none; }
+.login-card [aria-invalid="true"] { border-color: var(--color-red); }
+.login-card small { color: var(--color-red); font-size: 12px; }
+.login-card__submit { height: 44px; text-transform: none; font-size: 18px; border-radius: 14px; padding: 0; }
+.login-card__error { color: var(--color-red); font-size: 13px; text-align: left; }
+.login-card__link, .login-card__signup a { font-size: 14px; }
+.login-card__link:hover, .login-card__signup a:hover { text-decoration: underline; }
+.login-card__divider { display: flex; align-items: center; gap: 24px; color: var(--color-text-muted); font-weight: 700; }
+.login-card__divider::before, .login-card__divider::after { content: ''; flex: 1; height: 1px; background: var(--color-border); }
+.login-card__google { height: 44px; background: transparent; border: 1px solid var(--color-border); border-radius: 10px; color: var(--color-text-muted); display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 14px; transition: border-color .15s, color .15s; }
+.login-card__google:hover { border-color: var(--color-white); color: var(--color-white); }
+.login-card__signup { font-size: 14px; }
+.login-card__signup a { color: var(--color-red); }

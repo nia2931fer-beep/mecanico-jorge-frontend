@@ -1,0 +1,8 @@
+/* Fundo claro chega até o rodapé (.fill) */
+.products { background: var(--color-light); color: var(--color-white); }
+.page-title--light p { color: var(--color-text-muted); }
+.products__inner { padding-top: clamp(22px, 2.6vw, 32px); padding-bottom: clamp(32px, 4vw, 56px); }
+
+@media (max-width: 760px) {
+  .products .card-grid { grid-template-columns: minmax(0, 1fr); }
+}

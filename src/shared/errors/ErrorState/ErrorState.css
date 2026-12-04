@@ -1,0 +1,10 @@
+.error-state { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; border: 1px solid var(--color-red); border-radius: 14px; padding: 22px 24px; }
+.error-state__code { font-size: 40px; font-weight: 700; color: var(--color-red); line-height: 1; }
+.error-state strong { font-size: 18px; text-transform: uppercase; }
+.error-state p { font-size: 15px; margin-top: 4px; }
+.error-state > div { flex: 1 1 260px; min-width: 0; }
+.error-state--light { color: var(--color-white); }
+.error-state--light .btn--outline { color: var(--color-black); }
+.error-state--light p { color: var(--color-text-muted); }
+.error-state--dark p { color: var(--color-text-muted); }
+.error-state__retry { padding: 12px 20px; font-size: 13px; }

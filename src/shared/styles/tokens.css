@@ -1,0 +1,25 @@
+/* ==========================================================================
+   TOKENS DE COR — extraídos do PDF de design (seguir à risca).
+   Nunca use hex direto nos componentes: sempre var(--token).
+   ========================================================================== */
+:root {
+  --color-black: #050505;        /* fundo principal, cabeçalho e rodapé */
+  --color-red: #EB0F16;          /* destaque: botões, títulos, item ativo */
+  --color-surface: #141414;      /* cards escuros (serviços) */
+  --color-border: #323232;       /* bordas dos cards e campos escuros */
+  --color-light: #0D0D0D;         /* era #EEEEEE */
+  --color-white: #FFFFFF;        /* textos sobre fundo escuro, cards claros */
+  --color-card: #1A1A1A;         /* cards e campos sobre o fundo grafite */
+  --color-border-soft: #3D3D3D;  /* bordas sobre o fundo grafite */
+  --color-text-muted: #AFAFAF;   /* textos secundários sobre fundo escuro */
+  --color-whatsapp: #43E660;     /* botão "Chamar no whatsapp" */
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 28px;
+  /* Grade: a largura útil do conteúdo é a mesma no cabeçalho e nas páginas (alinhamento perfeito) */
+  --content-max: 1298px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --header-h: 108px;
+  --font-main: Arial, Helvetica, sans-serif;
+}

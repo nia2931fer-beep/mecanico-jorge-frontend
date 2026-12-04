@@ -1,0 +1,1 @@
+.contact-channels { display: flex; flex-direction: column; gap: clamp(16px, 1.55vw, 22px); margin-bottom: clamp(18px, 1.5vw, 22px); }

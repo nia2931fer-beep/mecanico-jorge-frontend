@@ -1,0 +1,12 @@
+# Dependências e arquivos gerados
+node_modules/
+dist/
+
+# Configuração local
+.env
+*.local
+
+# Logs e caches
+npm-debug.log*
+*.log
+.vite/

@@ -1,0 +1,18 @@
+/* Duas colunas: texto | foto. Mede como o PDF (1456×819): texto a ~5% da borda, foto colada na direita. */
+.home {
+  position: relative; isolation: isolate;
+  width: 100%;
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center;
+  column-gap: clamp(16px, 2.5vw, 40px);
+  /* texto alinhado ao logo/conteúdo (mesma grade do cabeçalho) e foto colada na borda direita, como no PDF */
+    padding: clamp(16px, 2.6vh, 32px) clamp(24px, 4vw, 72px) clamp(16px, 2.6vh, 32px) max(clamp(20px, 5.4vw, 79px), calc((100% - var(--content-max)) / 2));
+}
+.home__text { min-width: 0; }
+
+@media (max-width: 1100px) {
+  .home { padding-right: var(--gutter); padding-left: var(--gutter); }
+}
+@media (max-width: 900px) {
+  .home { grid-template-columns: minmax(0, 1fr); row-gap: 28px; padding-block: 20px 40px; }
+  .home > .hero-photo { order: -1; justify-self: center; }   /* foto primeiro no celular */
+}

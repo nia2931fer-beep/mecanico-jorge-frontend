@@ -1,0 +1,6 @@
+.login-intro { padding-top: clamp(0px, 3vw, 48px); }
+.login-intro h1 { color: var(--color-red); font-size: clamp(28px, 3.2vw, 36px); text-transform: uppercase; line-height: 1.1; }
+.login-intro p { max-width: 33ch; font-size: 18px; line-height: 1.4; margin-top: 22px; }
+.login-intro ul { display: flex; flex-direction: column; gap: 16px; margin-top: clamp(28px, 6vw, 72px); font-size: 18px; }
+.login-intro li { display: flex; align-items: center; gap: 16px; }
+.login-intro li svg { flex: none; color: var(--color-red); }

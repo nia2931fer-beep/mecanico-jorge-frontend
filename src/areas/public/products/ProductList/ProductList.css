@@ -1,0 +1,5 @@
+.product-list__empty { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 0; font-size: 17px; }
+.product-list__clear { color: var(--color-white); padding: 12px 22px; font-size: 13px; }
+.product-list__clear:hover { color: var(--color-white); }
+.product-skeleton { height: 148px; border-radius: 18px; background: linear-gradient(100deg, var(--color-card) 30%, var(--color-border-soft) 50%, var(--color-card) 70%) 0 0 / 300% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -300% 0; } }

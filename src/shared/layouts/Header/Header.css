@@ -1,0 +1,41 @@
+.header { background: var(--color-black); position: relative; z-index: 20; }
+.header__inner { display: flex; align-items: center; min-height: var(--header-h); padding-block: 12px; gap: 16px; }
+
+/* Menu: começa ~10vw depois do logo (como no PDF) e se distribui com espaço fluido */
+.header__nav { display: flex; align-items: center; gap: clamp(22px, 3.2vw, 46px); margin-left: clamp(24px, 10vw, 158px); margin-right: auto; }
+.header__link { font-size: clamp(16px, 1.4vw, 20px); color: var(--color-white); padding: 8px 0; transition: color .15s; white-space: nowrap; }
+.header__link:hover { color: var(--color-red); }
+.header__link.is-active { color: var(--color-red); font-weight: 700; }
+.header__link--contact { display: none; }
+
+.header__actions { display: flex; align-items: center; gap: clamp(16px, 2vw, 26px); flex: none; }
+.header__cta { min-width: clamp(150px, 13.6vw, 198px); padding: 0 24px; height: 61px; font-size: 16px; }
+.header__icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; color: var(--color-white); transition: color .15s; }
+.header__icon:hover { color: var(--color-red); }
+.header__icon img { width: 26px; height: 26px; }
+.header__burger { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; background: none; border: 0; color: var(--color-white); padding: 0; }
+
+@media (max-width: 900px) {
+  .header__inner { min-height: 84px; }
+  .header__burger { display: inline-flex; }
+  .header__actions { margin-left: auto; }
+  .header__cta { min-width: 0; height: 46px; padding: 0 20px; font-size: 13px; }
+  .header__nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 4px var(--gutter) 12px;
+    flex-direction: column; align-items: stretch; gap: 0; background: var(--color-black); border-top: 1px solid var(--color-border);
+    box-shadow: 0 18px 32px rgba(0, 0, 0, .55);
+  }
+  .header__nav.is-open { display: flex; }
+  .header__link { padding: 16px 0; font-size: 18px; border-bottom: 1px solid var(--color-surface); }
+}
+@media (max-width: 480px) {
+  .header__cta { display: none; }               /* o CONTATO passa a viver dentro do menu */
+  .header__link--contact { display: block; color: var(--color-red); font-weight: 700; border-bottom: 0; }
+}
+@media (max-width: 400px) {
+  /* 320px: logo menor e ícones mais juntos para o cabeçalho de conta caber sem rolagem lateral */
+  .logo img { height: 44px; }
+  .header__inner { gap: 8px; }
+  .header__actions { gap: 0; }
+  .header__icon { width: 36px; }
+}
