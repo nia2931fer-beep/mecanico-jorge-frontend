@@ -28,6 +28,4 @@
 @media (max-width: 760px) {
   .product-detail__card { grid-template-columns: 1fr; }
   .product-detail__media { max-width: 420px; }
-  .product-detail__actions { flex-direction: column; }
-  .product-detail__actions .btn { width: 100%; justify-content: center; }
 }

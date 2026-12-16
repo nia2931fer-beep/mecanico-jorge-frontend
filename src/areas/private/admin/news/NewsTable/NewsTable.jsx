@@ -29,13 +29,13 @@ export default function NewsTable({ items, onEdit, onToggle }) {
         <tbody>
           {items.map((n) => (
             <tr key={n.id} className={n.active ? '' : 'news-table__row--hidden'}>
-              <td data-label="Novidade"><strong>{n.title}</strong><small>{n.summary}</small></td>
-              <td data-label="Tipo">{kindLabel(n.kind)}</td>
-              <td data-label="Publicação">{formatDateTime(n.publishedAt)}</td>
-              <td data-label="Situação">{situation(n)}</td>
-              <td className="news-table__actions" data-label="Ações">
+              <td><strong>{n.title}</strong><small>{n.summary}</small></td>
+              <td>{kindLabel(n.kind)}</td>
+              <td>{formatDateTime(n.publishedAt)}</td>
+              <td>{situation(n)}</td>
+              <td className="news-table__actions">
                 <Button variant="ghost" onClick={() => onEdit(n)}>Editar</Button>
-                <Button variant="ghost" onClick={() => onToggle(n)}>{n.active ? 'Excluir' : 'Reativar'}</Button>
+                <Button variant="ghost" onClick={() => onToggle(n)}>{n.active ? 'Esconder' : 'Reativar'}</Button>
               </td>
             </tr>
           ))}

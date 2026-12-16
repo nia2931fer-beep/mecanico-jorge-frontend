@@ -23,16 +23,6 @@ export async function login({ email, password }) {
 }
 
 /**
- * Cria uma conta de cliente: POST /usuarios.
- * O cadastro não inicia uma sessão; a pessoa entra depois pela tela de login.
- * @param {{name: string, email: string, password: string}} data
- */
-export async function register({ name, email, password }) {
-  if (!API_URL) throw new HttpError(503, 'O cadastro está indisponível no momento. Tente novamente mais tarde.');
-  return postJson('/usuarios', { nome: name.trim(), email: email.trim(), senha: password });
-}
-
-/**
  * Pergunta à API quem está logado (GET /auth/me), usando o cookie de sessão.
  * @returns {Promise<object|null|undefined>}
  *   - usuário .... a sessão vale
@@ -78,20 +68,4 @@ export async function updateProfile({ name, email, currentPassword }) {
  */
 export async function changePassword({ currentPassword, newPassword }) {
   await putJson('/usuarios/me/senha', { senhaAtual: currentPassword, senhaNova: newPassword });
-}
-
-/**
- * Solicita um link de redefinição. A resposta é genérica, exista ou não a conta.
- * @param {string} email
- */
-export async function requestPasswordReset(email) {
-  return postJson('/auth/forgot-password', { email: email.trim() });
-}
-
-/**
- * Define uma senha nova usando o token de uso único enviado por e-mail.
- * @param {{token: string, newPassword: string}} data
- */
-export async function resetPassword({ token, newPassword }) {
-  await postJson('/auth/reset-password', { token, senhaNova: newPassword });
 }

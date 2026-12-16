@@ -11,12 +11,9 @@ import ProductsPage from '@/areas/public/products/ProductsPage';
 import ProductDetailPage from '@/areas/public/products/ProductDetailPage/ProductDetailPage';
 import ServiceDetailPage from '@/areas/public/services/ServiceDetailPage/ServiceDetailPage';
 import ContactPage from '@/areas/public/contact/ContactPage';
-import SearchPage from '@/areas/public/search/SearchPage';
 import LoginPage from '@/areas/public/login/LoginPage';
-import RegisterPage from '@/areas/public/login/RegisterPage';
-import ForgotPasswordPage from '@/areas/public/login/ForgotPasswordPage';
-import ResetPasswordPage from '@/areas/public/login/ResetPasswordPage';
 import NotFoundPage from '@/areas/public/errors/NotFoundPage';
+import FeatureUnavailablePage from '@/areas/public/errors/FeatureUnavailablePage';
 
 import CrashTest from '@/shared/errors/CrashTest';
 
@@ -26,6 +23,7 @@ import AdminLayout from '@/areas/private/admin/AdminLayout/AdminLayout';
 import AdminProductsPage from '@/areas/private/admin/products/AdminProductsPage';
 import AdminServicesPage from '@/areas/private/admin/services/AdminServicesPage';
 import AdminNewsPage from '@/areas/private/admin/news/AdminNewsPage';
+import AdminCashPage from '@/areas/private/admin/cash/AdminCashPage';
 import AccountSettingsPage from '@/areas/private/account/AccountSettingsPage';
 import ClientAreaLayout from '@/areas/private/client-area/ClientAreaLayout/ClientAreaLayout';
 import ClientNewsPage from '@/areas/private/client-area/news/ClientNewsPage';
@@ -40,15 +38,14 @@ import ClientNewsPage from '@/areas/private/client-area/news/ClientNewsPage';
  *
  *  CONTA (AccountLayout)
  *    /login                    → pública
- *    /busca                    → pesquisa pública de produtos e serviços
- *    /cadastro                 → cadastro público de cliente
- *    /recuperar-senha           → solicitar link por e-mail
- *    /redefinir-senha           → escolher nova senha com token
+ *    /busca /carrinho /cadastro /recuperar-senha
+ *                              → 501 (links que existem na interface, mas a função ainda não foi construída)
  *    /conta  /conta/novidades  /conta/dados → privadas: 401 sem login
  *    /admin                    → privada (admin): vai para /admin/produtos
  *    /admin/produtos           → privada: 401 sem login · 403 sem papel "admin"
  *    /admin/servicos           → privada: 401 sem login · 403 sem papel "admin"
  *    /admin/novidades          → privada: 401 sem login · 403 sem papel "admin"
+ *    /admin/caixa              → privada: 401 sem login · 403 sem papel "admin" (controle de caixa e Excel)
  *    /admin/conta              → privada (admin): editar a própria conta (mesma tela de /conta/dados)
  */
 export default function App() {
@@ -70,11 +67,11 @@ export default function App() {
       <Route element={<AccountLayout />}>
         <Route path="login" element={<LoginPage />} />
 
-        {/* Recursos de conta */}
-        <Route path="busca" element={<SearchPage />} />
-        <Route path="cadastro" element={<RegisterPage />} />
-        <Route path="recuperar-senha" element={<ForgotPasswordPage />} />
-        <Route path="redefinir-senha" element={<ResetPasswordPage />} />
+        {/* Recursos ainda não construídos: 501 em vez de página em branco */}
+        <Route path="busca" element={<FeatureUnavailablePage feature="Busca no site" />} />
+        <Route path="carrinho" element={<FeatureUnavailablePage feature="Carrinho de compras" />} />
+        <Route path="cadastro" element={<FeatureUnavailablePage feature="Cadastro de conta" />} />
+        <Route path="recuperar-senha" element={<FeatureUnavailablePage feature="Recuperação de senha" />} />
 
         {/* Área privada */}
         <Route element={<ProtectedRoute />}>
@@ -92,6 +89,7 @@ export default function App() {
             <Route path="produtos" element={<AdminProductsPage />} />
             <Route path="servicos" element={<AdminServicesPage />} />
             <Route path="novidades" element={<AdminNewsPage />} />
+            <Route path="caixa" element={<AdminCashPage />} />
             <Route path="conta" element={<AccountSettingsPage />} />
           </Route>
         </Route>

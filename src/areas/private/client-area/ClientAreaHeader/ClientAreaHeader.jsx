@@ -20,12 +20,13 @@ export default function ClientAreaHeader() {
   };
 
   const firstName = user?.name?.split(' ')[0];
+  const isAdmin = user?.role === 'admin';
 
   return (
     <div className="client-header">
-      <PageTitle title={firstName ? `Olá, ${firstName}` : 'Minha conta'} subtitle="Acompanhe seus pedidos, agendamentos e dados." />
+      <PageTitle title={firstName ? `Olá, ${firstName}` : 'Minha conta'} subtitle={isAdmin ? 'Gerencie a loja e seus dados.' : 'Acompanhe seus pedidos, agendamentos e dados.'} />
       <div className="client-header__actions">
-        {user?.role === 'admin' && <Button to="/admin/produtos" variant="outline">Painel do administrador</Button>}
+        {isAdmin && <Button to="/admin/produtos" variant="outline">Painel do administrador</Button>}
         <Button variant="ghost" onClick={handleSignOut}>Sair</Button>
       </div>
     </div>

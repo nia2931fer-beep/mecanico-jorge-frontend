@@ -22,17 +22,17 @@ export default function ProductTable({ products, onEdit, onToggle }) {
         <tbody>
           {products.map((p) => (
             <tr key={p.id} className={p.active ? '' : 'product-table__row--hidden'}>
-              <td data-label="Foto">
+              <td>
                 {p.image
                   ? <img src={p.image} alt="" width="56" height="56" loading="lazy" />
                   : <span className="product-table__nophoto" title="Sem foto"><ImageOff size={20} aria-hidden="true" /></span>}
               </td>
-              <td data-label="Produto"><strong>{p.name}</strong><small>{p.brand}</small></td>
-              <td data-label="Categoria">{p.category}</td>
-              <td data-label="Situação">{p.active ? 'Visível no site' : 'Escondido'}</td>
-              <td className="product-table__actions" data-label="Ações">
+              <td><strong>{p.name}</strong><small>{p.brand}</small></td>
+              <td>{p.category}</td>
+              <td>{p.active ? 'Visível no site' : 'Escondido'}</td>
+              <td className="product-table__actions">
                 <Button variant="ghost" onClick={() => onEdit(p)}>Editar</Button>
-                <Button variant="ghost" onClick={() => onToggle(p)}>{p.active ? 'Excluir' : 'Reativar'}</Button>
+                <Button variant="ghost" onClick={() => onToggle(p)}>{p.active ? 'Esconder' : 'Reativar'}</Button>
               </td>
             </tr>
           ))}

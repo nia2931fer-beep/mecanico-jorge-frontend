@@ -1,10 +1,10 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { Newspaper, Package, UserRound, Wrench } from 'lucide-react';
+import { Newspaper, Package, UserRound, Wallet, Wrench } from 'lucide-react';
 import './AdminLayout.css';
 
 /**
  * Moldura de TODAS as telas do painel do administrador.
- * Mostra o título, o sub-menu (Produtos | Serviços) e, embaixo, a tela escolhida (<Outlet />).
+ * Mostra o título, o sub-menu (Produtos | Serviços | Novidades | Caixa | Minha conta) e, embaixo, a tela escolhida (<Outlet />).
  *
  * A proteção (só administrador entra) NÃO fica aqui: fica em App.jsx, no
  * <ProtectedRoute roles={['admin']} /> que envolve estas rotas. Assim, uma tela nova
@@ -16,6 +16,7 @@ const ABAS = [
   { to: '/admin/produtos', label: 'Produtos', icon: Package },
   { to: '/admin/servicos', label: 'Serviços', icon: Wrench },
   { to: '/admin/novidades', label: 'Novidades', icon: Newspaper },
+  { to: '/admin/caixa', label: 'Caixa', icon: Wallet },
   { to: '/admin/conta', label: 'Minha conta', icon: UserRound },
 ];
 

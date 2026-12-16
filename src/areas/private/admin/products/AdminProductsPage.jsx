@@ -53,9 +53,6 @@ export default function AdminProductsPage() {
   // Esconder e reativar são a mesma ação com sentido contrário.
   async function toggle(product) {
     setActionError('');
-    if (product.active && !window.confirm(`Excluir "${product.name}" da área pública? Você poderá reativar o produto depois.`)) {
-      return;
-    }
     try {
       await (product.active ? hideProduct(product.id) : showProduct(product.id));
       await load();

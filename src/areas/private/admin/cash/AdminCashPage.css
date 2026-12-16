@@ -1,0 +1,22 @@
+.admin-cash { display: flex; flex-direction: column; gap: 20px; }
+.admin-cash__header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.admin-cash__header h1 { font-size: 28px; }
+.admin-cash__header .btn { padding: 12px 20px; font-size: 13px; }
+.admin-cash__info { color: var(--color-text-muted); font-size: 13px; }
+.admin-cash__error { color: var(--color-red); font-weight: 700; }
+.admin-cash__notice { color: #43E660; font-weight: 700; }
+.admin-cash__status { display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--color-border); background: var(--color-surface); }
+.admin-cash__status strong { font-size: 18px; }
+.admin-cash__status.is-open { border-color: #43E660; }
+.admin-cash__status.is-open strong { color: #43E660; }
+.admin-cash__status.is-closed strong { color: var(--color-text-muted); }
+.admin-cash__month { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.admin-cash__month h2 { font-size: 20px; min-width: 190px; text-align: center; }
+.admin-cash__month .btn { padding: 8px 12px; }
+.admin-cash__weeks { display: grid; gap: 14px; }
+.admin-cash__cancel { background: var(--color-surface); border: 1px solid var(--color-red); border-radius: 14px; padding: 20px; display: grid; gap: 12px; max-width: 520px; }
+.admin-cash__cancel h2 { font-size: 18px; }
+.admin-cash__cancel label { display: grid; gap: 6px; font-size: 13px; color: var(--color-text-muted); }
+.admin-cash__cancel input { padding: 10px 12px; border-radius: 6px; border: 1px solid var(--color-border); background: var(--color-black); color: var(--color-white); font: inherit; }
+.admin-cash__cancel-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.admin-cash__cancel-actions .btn { padding: 12px 22px; font-size: 13px; }

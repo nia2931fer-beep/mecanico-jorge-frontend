@@ -29,7 +29,7 @@ export default function ServiceTable({ services, onEdit, onToggle }) {
                 <td>{s.active ? 'Visível no site' : 'Escondido'}</td>
                 <td className="service-table__actions">
                   <Button variant="ghost" onClick={() => onEdit(s)}>Editar</Button>
-                  <Button variant="ghost" onClick={() => onToggle(s)}>{s.active ? 'Excluir' : 'Reativar'}</Button>
+                  <Button variant="ghost" onClick={() => onToggle(s)}>{s.active ? 'Esconder' : 'Reativar'}</Button>
                 </td>
               </tr>
             );

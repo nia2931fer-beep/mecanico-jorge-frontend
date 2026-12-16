@@ -35,9 +35,6 @@ export default function AdminNewsPage() {
 
   async function toggle(item) {
     setActionError('');
-    if (item.active && !window.confirm(`Excluir "${item.title}" da área pública? Você poderá reativar a novidade depois.`)) {
-      return;
-    }
     try {
       await (item.active ? hideNews(item.id) : showNews(item.id));
       await load();

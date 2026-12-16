@@ -4,8 +4,3 @@
 .admin-news__header .btn { padding: 12px 20px; font-size: 13px; }
 .admin-news__info { color: var(--color-text-muted); }
 .admin-news__error { color: var(--color-red); font-weight: 700; }
-
-@media (max-width: 600px) {
-  .admin-news__header { align-items: stretch; flex-direction: column; }
-  .admin-news__header .btn { width: 100%; justify-content: center; }
-}

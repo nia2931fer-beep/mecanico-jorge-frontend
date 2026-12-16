@@ -15,10 +15,11 @@ const TIMEOUT_MS = 8000;
  *  - resposta HTTP não-2xx ...... o próprio status (400, 401, 404, 500...)
  *  - corpo que não é JSON ....... 502
  * @param {string} path - Ex.: '/products'.
- * @param {{method?: string, body?: object|FormData, signal?: AbortSignal, timeout?: number}} [options]
+ * @param {{method?: string, body?: object|FormData, signal?: AbortSignal, timeout?: number, responseType?: 'json'|'blob'}} [options]
+ *   `responseType: 'blob'` serve para BAIXAR ARQUIVO (ex.: a planilha Excel do caixa).
  * @returns {Promise<any>} JSON da resposta (ou null se 204).
  */
-export async function request(path, { method = 'GET', body, signal, timeout = TIMEOUT_MS } = {}) {
+export async function request(path, { method = 'GET', body, signal, timeout = TIMEOUT_MS, responseType = 'json' } = {}) {
   if (!API_URL) throw new HttpError(503, undefined, { code: 'NO_API' });
 
   const controller = new AbortController();
@@ -58,7 +59,8 @@ export async function request(path, { method = 'GET', body, signal, timeout = TI
   }
   if (response.status === 204) return null;
   try {
-    return await response.json();
+    // Arquivo (Excel...) vem como blob; todo o resto vem como JSON.
+    return responseType === 'blob' ? await response.blob() : await response.json();
   } catch (error) {
     throw new HttpError(502, undefined, { cause: error });
   }
@@ -90,6 +92,9 @@ export const putJson = (path, body, options) => request(path, { ...options, meth
 export const deleteJson = (path, options) => request(path, { ...options, method: 'DELETE' });
 /** POST de arquivo (FormData). */
 export const postForm = (path, formData, options) => request(path, { ...options, method: 'POST', body: formData });
+
+/** GET de ARQUIVO (devolve um Blob). O timeout é maior: gerar a planilha leva mais que uma lista simples. */
+export const getBlob = (path, options) => request(path, { timeout: 20000, ...options, method: 'GET', responseType: 'blob' });
 
 /** true quando o erro foi só um cancelamento voluntário (não deve aparecer na tela). */
 export const isAbort = (error) => error?.name === 'AbortError';

@@ -36,9 +36,6 @@ export default function AdminServicesPage() {
 
   async function toggle(service) {
     setActionError('');
-    if (service.active && !window.confirm(`Excluir "${service.title}" da área pública? Você poderá reativar o serviço depois.`)) {
-      return;
-    }
     try {
       await (service.active ? hideService(service.id) : showService(service.id));
       await load();

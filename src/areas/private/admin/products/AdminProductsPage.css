@@ -4,8 +4,3 @@
 .admin-products__header .btn { padding: 12px 20px; font-size: 13px; }
 .admin-products__info { color: var(--color-text-muted); }
 .admin-products__error { color: var(--color-red); font-weight: 700; }
-
-@media (max-width: 600px) {
-  .admin-products__header { align-items: stretch; flex-direction: column; }
-  .admin-products__header .btn { width: 100%; justify-content: center; }
-}
