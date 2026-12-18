@@ -1,0 +1,46 @@
+/* Bloco do Instagram. Tudo com prefixo "ig-section" para não esbarrar no CSS da sua página. */
+.ig-section {
+  --ig-red: var(--color-red, #e10600);
+  background: #000;
+  color: #fff;
+}
+/* A linha vermelha com brilho no topo do bloco */
+.ig-section__line {
+  border: 0; height: 2px; margin: 0;
+  background: linear-gradient(90deg, transparent, var(--ig-red) 15%, var(--ig-red) 85%, transparent);
+  box-shadow: 0 0 14px 1px rgba(225, 6, 0, 0.55);
+}
+.ig-section__inner {
+  width: min(1180px, 100% - 32px);   /* 16px de margem de cada lado no celular */
+  margin: 0 auto;
+  padding: 44px 0;
+  display: grid; gap: 28px; align-items: center;
+}
+.ig-section__intro { display: flex; align-items: center; gap: 18px; }
+.ig-section__logo {
+  flex: none; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 22px;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+.ig-section h2 { margin: 0; line-height: 1.05; font-size: clamp(28px, 4.5vw, 40px); }
+.ig-section h2 span { color: var(--ig-red); }
+.ig-section p { margin: 8px 0 14px; color: #dcdcdc; font-size: 14px; line-height: 1.45; max-width: 36ch; }
+.ig-section__btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 8px;
+  border: 1px solid var(--ig-red); color: #fff; background: transparent;
+  font-weight: 700; font-size: 14px; text-decoration: none; transition: background 0.2s ease;
+}
+.ig-section__btn:hover { background: rgba(225, 6, 0, 0.18); }
+.ig-section__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ig-section__feed { min-width: 0; }  /* sem isto o carrossel estica a grade em vez de rolar */
+.ig-section__skeleton {
+  height: 250px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(100deg, #111 30%, #1c1c1c 50%, #111 70%) 0 0 / 200% 100%;
+  animation: ig-shimmer 1.4s linear infinite;
+}
+@keyframes ig-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .ig-section__skeleton { animation: none; } }
+
+/* Metade / metade no computador */
+@media (min-width: 900px) {
+  .ig-section__inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+}

@@ -1,6 +1,8 @@
 import AboutBanner from './AboutBanner/AboutBanner';
 import AboutPhoto from './AboutPhoto/AboutPhoto';
 import AboutContent from './AboutContent/AboutContent';
+import InstagramSection from './InstagramSection/InstagramSection';
+import StoreSection from './StoreSection/StoreSection';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import './AboutPage.css';
 
@@ -18,6 +20,8 @@ export default function AboutPage() {
           <AboutContent />
         </div>
       </section>
+      <InstagramSection />
+      <StoreSection />
     </>
   );
 }

@@ -97,3 +97,26 @@ src/
 - Marcas "A definir" e descrições dos produtos (`products.data.js` e `db.json`).
 - Trocar o login do json-server por autenticação real; conectar cadastro, recuperação de senha, busca e carrinho.
 - Trocar as imagens recortadas do PDF por fotos em alta resolução.
+
+## Dia 13 — Página Sobre e Instagram
+
+A página `/sobre` apresenta informações da oficina e da loja e um carrossel público
+de posts do Instagram. O front-end busca os posts em `GET /instagram/posts`; o token
+fica somente no backend. Sem token ou se o Instagram estiver indisponível, a página
+continua funcionando e mantém o link para o perfil.
+
+Para exibir as fotos da oficina e da loja, coloque `oficina.jpg` e `loja.jpg` em
+`public/images/`. Os caminhos e textos são configurados em
+`src/areas/public/about/about.data.js`. Consulte `LEIAME-FRONT.md` para detalhes da
+integração.
+
+## Dia 14 — Produtos em prateleiras
+
+A página `/produtos` organiza os produtos em prateleiras por seção. A busca,
+os filtros de marca e categoria e os botões rápidos continuam disponíveis.
+Cada prateleira mostra os produtos numa linha rolável; o botão “Ver todos”
+expande os cards em várias linhas.
+
+O painel administrativo também permite escolher ou criar a seção de cada produto.
+Os produtos antigos sem seção são agrupados em `Outros`. As regras de ordem e
+agrupamento ficam em `src/areas/public/products/sections.js`.

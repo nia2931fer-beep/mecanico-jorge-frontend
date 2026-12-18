@@ -19,15 +19,17 @@ const TIPOS_DE_FOTO = 'image/jpeg,image/png,image/webp';
  * @param {object} product - {} para novo, ou o produto a editar.
  * @param {string[]} [categories] - Categorias já usadas (sugestões: é assim que o admin "cria filtros").
  * @param {string[]} [brands] - Marcas já usadas (sugestões).
+ * @param {string[]} [sections] - Seções (prateleiras da página Produtos) já usadas ou padrão (sugestões).
  * @param {() => void} onSaved - Chamado quando tudo deu certo.
  * @param {() => void} onCancel - Fecha o formulário.
  */
-export default function ProductForm({ product, categories = [], brands = [], onSaved, onCancel }) {
+export default function ProductForm({ product, categories = [], brands = [], sections = [], onSaved, onCancel }) {
   const isEditing = Boolean(product.id);
   const [fields, setFields] = useState({
     name: product.name ?? '',
     brand: product.brand ?? '',
     category: product.category ?? '',
+    section: product.section ?? '',
     description: product.description ?? '',
   });
   const [file, setFile] = useState(null);
@@ -85,6 +87,14 @@ export default function ProductForm({ product, categories = [], brands = [], onS
         <datalist id="sugestoes-de-categoria">{categories.map((c) => <option key={c} value={c} />)}</datalist>
         <small className="product-form__hint">
           Escolha uma categoria da lista ou digite uma nova: ela vira um filtro no site assim que o produto for salvo.
+        </small>
+      </label>
+      <label>Seção (prateleira no site)
+        {/* Seção x categoria: a categoria é o filtro; a seção é a prateleira onde o produto aparece. Vazio = "Outros". */}
+        <input name="section" value={fields.section} onChange={change} maxLength={60} placeholder="Outros" list="sugestoes-de-secao" disabled={dataSaved} />
+        <datalist id="sugestoes-de-secao">{sections.map((sec) => <option key={sec} value={sec} />)}</datalist>
+        <small className="product-form__hint">
+          Em qual prateleira da página Produtos ele aparece (ex.: Óleos de motor, Fluidos, Filtros). Digite uma nova para criar outra prateleira.
         </small>
       </label>
       <label>Descrição

@@ -17,7 +17,7 @@ export default function ProductTable({ products, onEdit, onToggle }) {
     <div className="product-table__wrap">
       <table className="product-table">
         <thead>
-          <tr><th>Foto</th><th>Nome</th><th>Categoria</th><th>Situação</th><th>Ações</th></tr>
+          <tr><th>Foto</th><th>Nome</th><th>Categoria</th><th>Seção</th><th>Situação</th><th>Ações</th></tr>
         </thead>
         <tbody>
           {products.map((p) => (
@@ -29,6 +29,7 @@ export default function ProductTable({ products, onEdit, onToggle }) {
               </td>
               <td><strong>{p.name}</strong><small>{p.brand}</small></td>
               <td>{p.category}</td>
+              <td>{p.section}</td>
               <td>{p.active ? 'Visível no site' : 'Escondido'}</td>
               <td className="product-table__actions">
                 <Button variant="ghost" onClick={() => onEdit(p)}>Editar</Button>

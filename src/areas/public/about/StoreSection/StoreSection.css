@@ -1,0 +1,42 @@
+/* Bloco da loja. Tudo com prefixo "store-section" para não esbarrar no CSS da sua página. */
+.store-section {
+  --store-red: var(--color-red, #e10600);
+  background: #000;
+  color: #fff;
+}
+.store-section__line {
+  border: 0; height: 2px; margin: 0;
+  background: linear-gradient(90deg, transparent, var(--store-red) 15%, var(--store-red) 85%, transparent);
+  box-shadow: 0 0 14px 1px rgba(225, 6, 0, 0.55);
+}
+.store-section__inner { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 44px 0 56px; display: grid; gap: 28px; align-items: center; }
+.store-section__photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.15); }
+.store-section__eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; color: var(--store-red); font-weight: 700; font-size: 20px; }
+.store-section h2 { margin: 0; line-height: 1.05; font-size: clamp(30px, 5vw, 46px); }
+.store-section h2 span { color: var(--store-red); }
+.store-section__lead { color: #e8e8e8; line-height: 1.55; margin: 14px 0 0; max-width: 60ch; }
+
+.store-section__pillars { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.store-section__pillars li { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 18px 12px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; }
+.store-section__pillars svg { color: var(--store-red); }
+.store-section__pillars span { color: #cfcfcf; font-size: 13px; }
+
+.store-section__btn {
+  justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 8px;
+  background: var(--store-red); border: 1px solid var(--store-red); color: #fff;
+  font-weight: 700; font-size: 14px; text-decoration: none; transition: background 0.2s ease;
+}
+.store-section__btn:hover { background: #b80500; }
+.store-section__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (min-width: 760px) { .store-section__pillars { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) {
+  .store-section__inner { grid-template-columns: 1fr 1.1fr; gap: 28px 40px; }
+  .store-section__photo { grid-row: 1 / span 3; height: 100%; aspect-ratio: auto; }
+  .store-section__text, .store-section__pillars, .store-section__btn { grid-column: 2; }
+  /* Sem foto: uma coluna só */
+  .store-section--no-photo .store-section__inner { grid-template-columns: 1fr; }
+  .store-section--no-photo .store-section__text,
+  .store-section--no-photo .store-section__pillars,
+  .store-section--no-photo .store-section__btn { grid-column: 1; }
+}

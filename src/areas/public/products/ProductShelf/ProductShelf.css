@@ -1,0 +1,38 @@
+/* Prateleira de produtos: título + linha vermelha + cards lado a lado. */
+.shelf { margin-top: 30px; }
+.shelf__header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--color-red, #e10600); box-shadow: 0 8px 14px -10px rgba(225, 6, 0, 0.7); }
+.shelf__header h2 { margin: 0; font-size: clamp(22px, 3vw, 28px); }
+.shelf__header p { margin: 3px 0 0; color: #aaa; font-size: 13px; }
+.shelf__all { background: none; border: 0; color: var(--color-red, #e10600); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.shelf__all:hover { text-decoration: underline; }
+
+.shelf__row { position: relative; margin-top: 14px; }
+.shelf__track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px; }
+.shelf__track::-webkit-scrollbar { display: none; }
+/* "Ver todos": os cards quebram de linha em vez de rolar para o lado */
+.shelf__track--expanded { flex-wrap: wrap; overflow: visible; }
+
+.shelf__arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0;
+  display: grid; place-items: center; cursor: pointer; background: #fff; color: #000; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+.shelf__arrow--prev { left: -14px; }
+.shelf__arrow--next { right: -14px; }
+.shelf__arrow:disabled { opacity: 0; pointer-events: none; }
+@media (max-width: 700px) { .shelf__arrow--prev { left: 2px; } .shelf__arrow--next { right: 2px; } }
+
+/* ------------------------------ card vertical ------------------------------ */
+.shelf-card {
+  flex: 0 0 clamp(160px, 44vw, 200px); scroll-snap-align: start;
+  display: flex; flex-direction: column; gap: 8px; padding: 12px;
+  background: var(--color-white, #f1f1f4); color: var(--color-black, #111); border-radius: 16px;
+}
+.shelf-card__media { display: block; height: 130px; border-right: 7px solid var(--color-red, #e10600); border-radius: 6px; background: #1c1d26; overflow: hidden; }
+.shelf-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shelf-card__fallback { width: 100%; height: 100%; display: grid; place-items: center; color: #8a8a96; }
+.shelf-card__name { margin: 0; font-size: 15px; line-height: 1.25; min-height: 38px; overflow-wrap: anywhere; }
+.shelf-card__name a { color: inherit; text-decoration: none; }
+.shelf-card__name a:hover { color: var(--color-red, #e10600); }
+.shelf-card__btn { background: #d3281c; color: #fff; font-weight: 800; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; text-align: center; text-decoration: none; padding: 11px; border-radius: 8px; }
+.shelf-card__btn:hover { background: #b01f15; }
+.shelf-card__btn:focus-visible, .shelf__all:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

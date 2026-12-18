@@ -1,8 +1,23 @@
-/* Fundo claro chega até o rodapé (.fill) */
-.products { background: var(--color-light); color: var(--color-white); }
-.page-title--light p { color: var(--color-text-muted); }
-.products__inner { padding-top: clamp(22px, 2.6vw, 32px); padding-bottom: clamp(32px, 4vw, 56px); }
+/* Página Produtos: fundo preto, vermelho nos detalhes. Os cards ficam em ProductShelf.css. */
+.products-page { background: #000; color: var(--color-white, #fff); padding: 32px 0 56px; }
+.products-page__inner { width: min(1180px, 100% - 32px); margin: 0 auto; }
+.products-page h1 { margin: 0; font-size: clamp(30px, 6vw, 48px); text-transform: uppercase; color: var(--color-red, #e10600); letter-spacing: 1px; line-height: 1.05; }
+.products-page__subtitle { margin: 8px 0 22px; color: #bbb; }
+.products-page__info { color: #bbb; margin-top: 28px; }
 
-@media (max-width: 760px) {
-  .products .card-grid { grid-template-columns: minmax(0, 1fr); }
-}
+.products-page__filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; }
+.products-page__filters select,
+.products-page__search { border: 1px solid #333; border-radius: 10px; background: #0b0b0b; color: #fff; font: inherit; }
+.products-page__filters select { padding: 14px 16px; }
+.products-page__search { display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #999; }
+.products-page__search input { flex: 1; min-width: 0; padding: 14px 0; background: none; border: 0; color: #fff; font: inherit; outline: none; }
+.products-page__filters :is(select, label):focus-within { border-color: var(--color-red, #e10600); }
+@media (max-width: 700px) { .products-page__filters { grid-template-columns: 1fr; } }
+
+/* Botões rápidos de seção. No celular rolam para o lado em vez de quebrar em várias linhas. */
+.products-page__chips { display: flex; gap: 10px; margin-top: 16px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.products-page__chips::-webkit-scrollbar { display: none; }
+.products-page__chips button { flex: none; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--color-red, #e10600); background: transparent; color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+.products-page__chips button:hover { background: rgba(225, 6, 0, 0.2); }
+.products-page__chips button.is-on { background: var(--color-red, #e10600); }
+.products-page__chips button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

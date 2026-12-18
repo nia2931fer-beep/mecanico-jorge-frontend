@@ -7,6 +7,7 @@ import { isAbort } from '@/shared/services/api';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
 import ProductTable from './ProductTable/ProductTable';
 import ProductForm from './ProductForm/ProductForm';
+import { SECTION_ORDER } from '@/areas/public/products/sections';
 import { hideProduct, listAllProducts, showProduct } from './adminProductsService';
 import './AdminProductsPage.css';
 
@@ -49,6 +50,11 @@ export default function AdminProductsPage() {
 
   const categories = useMemo(() => uniqueSorted(state.products, 'category'), [state.products]);
   const brands = useMemo(() => uniqueSorted(state.products, 'brand'), [state.products]);
+  // Sugestões de seção: as já usadas + as padrão da página (sem repetir), para a lista nunca ficar vazia.
+  const sections = useMemo(
+    () => [...new Set([...SECTION_ORDER, ...uniqueSorted(state.products, 'section')])],
+    [state.products],
+  );
 
   // Esconder e reativar são a mesma ação com sentido contrário.
   async function toggle(product) {
@@ -82,6 +88,7 @@ export default function AdminProductsPage() {
           product={editing}
           categories={categories}
           brands={brands}
+          sections={sections}
           onSaved={handleSaved}
           onCancel={() => setEditing(null)}
         />
